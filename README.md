@@ -44,6 +44,10 @@ The result goes to `output/<guide>/<language>/`: the PDF, `index.html` (the guid
 
 The portal is `output/index.html` (also `index.pt.html` and `index.es.html`): it lists the guides that were built, with their cover and a link to read each one. The pages are self-contained (inline SVG, no external files), so they work from a folder, from any web server or from GitHub Pages. Reader keys: left/right arrows (or `k`/`j`) change page and `f` toggles fit-to-screen.
 
+### Read online (GitHub Pages)
+
+.github/workflows/pages.yml builds the HTML guides and the portal on every push to `master` and publishes them at https://mcampilho.github.io/simple-guides/. One-time setup: Settings > Pages > Source: **GitHub Actions**. The online version has no PDF links (PDF/PNG need `rsvg-convert`, which the workflow does not install).
+
 At the end of each guide and language the program warns about two things:
 
 - **Untranslated phrases.** They appear in English.

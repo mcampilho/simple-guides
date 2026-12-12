@@ -44,6 +44,10 @@ O resultado fica em `output/<guia>/<língua>/`: o PDF, o `index.html` (o guia pa
 
 O portal é `output/index.html` (e `index.pt.html`, `index.es.html`): lista os guias gerados, com a capa e uma ligação para ler cada um. As páginas são autónomas (SVG embutido, sem ficheiros externos), por isso funcionam a partir de uma pasta, de qualquer servidor web ou do GitHub Pages. Teclas do leitor: setas esquerda/direita (ou `k`/`j`) mudam de página e `f` alterna o ajuste ao ecrã.
 
+### Ler online (GitHub Pages)
+
+O .github/workflows/pages.yml gera os guias HTML e o portal a cada push para `master` e publica-os em https://mcampilho.github.io/simple-guides/. Configuração única: Settings > Pages > Source: **GitHub Actions**. A versão online não tem ligações para PDF (PDF/PNG precisam do `rsvg-convert`, que o workflow não instala).
+
 No fim de cada guia e língua, o programa avisa de duas coisas:
 
 - **Frases sem tradução.** Essas frases aparecem em inglês.
