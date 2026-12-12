@@ -107,12 +107,14 @@ class Html(unittest.TestCase):
             generate.build_portal(tmp)
             for lang in cfg["languages"]:
                 with self.subTest(lang=lang):
-                    page = open(os.path.join(tmp, slug, lang, "index.html"), encoding="utf-8").read()
+                    with open(os.path.join(tmp, slug, lang, "index.html"), encoding="utf-8") as fh:
+                        page = fh.read()
                     self.assertEqual(page.count('<section class="page"'), len(cfg["pages"]))
                     self.assertIn(f'<html lang="{lang}">', page)
                     self.assertNotIn('<svg xmlns="http://www.w3.org/2000/svg" width=', page)  # CSS scales it
                     self.assertNotIn("@@", page)
-                    portal = open(os.path.join(tmp, generate.portal_name(lang)), encoding="utf-8").read()
+                    with open(os.path.join(tmp, generate.portal_name(lang)), encoding="utf-8") as fh:
+                        portal = fh.read()
                     self.assertIn(f"{slug}/{lang}/index.html", portal)
 
     def test_no_html_option_writes_nothing(self):

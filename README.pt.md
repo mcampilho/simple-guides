@@ -2,7 +2,7 @@
 
 [English](README.md) | Português
 
-Gerador de guias ilustrados (infográficos em várias páginas), com ou sem analogias, em várias línguas. Cada guia é uma pasta própria. O motor e as ilustrações (comboio, dispositivos, símbolos, biologia, militar, logística, astronomia, segurança, eletricidade, voo espacial) são partilhados por todos os guias.
+Gerador de guias ilustrados (infográficos em várias páginas), com ou sem analogias, em várias línguas. Cada guia é uma pasta própria. O motor e as ilustrações (comboio, dispositivos, símbolos, biologia, militar, logística, astronomia, segurança, eletricidade, voo espacial, espaço profundo) são partilhados por todos os guias.
 
 Cada guia sai em SVG, PNG (4K por omissão), PDF vetorial e HTML (uma página de leitura por guia e língua, mais um portal com a lista de todos os guias). Os textos escrevem-se em inglês; os guias são traduzidos para português (Portugal) e espanhol (Espanha).
 
@@ -84,6 +84,7 @@ simple-guides/
 │  ├─ astronomy.py          céu estrelado, Sol, Terra com eixo e noite, Lua, fases, órbitas, raios
 │  ├─ electricity.py        torre de alta tensão, poste, transformador, subestação, aerogerador, barragem, painéis solares, contador, quadro
 │  ├─ spaceflight.py        foguetão, propulsor, cápsula, plasma da reentrada, paraquedas, vaivém, estação, astronauta, animais, Voyager
+│  ├─ deepspace.py          planetas, estrelas, galáxias, nebulosas, buracos negros, cometas, asteroides, telescópios, sondas, rover
 │  └─ security.py           cadeado, chave, porta, janela, loja, casa, caixa do correio, selo de lacre, alvará, cartões, pessoa
 ├─ guides/
 │  ├─ networks-on-rails/    redes de computadores explicadas com comboios, estações e linhas
@@ -91,6 +92,7 @@ simple-guides/
 │  ├─ codecs-and-containers/ codecs de áudio, imagem e vídeo, contentores, arquivos, streaming e texto
 │  ├─ earth-and-moon/       rotação, translação, estações, a face escondida da Lua, fases e eclipses
 │  ├─ electricity-grids/    produção, corrente alternada, alta tensão, níveis de tensão, subestações, distribuição e equilíbrio da rede
+│  ├─ discovering-the-universe/  planetas, planetas anões, exoplanetas, estrelas, buracos negros, galáxias, telescópios, sondas e módulos em Marte
 │  ├─ humans-in-space/      lançamento, vida em órbita, reentrada, Apollo, vaivém e estações, agências espaciais, era privada e acidentes
 │  └─ computer-security/    criptografia, chaves, assinaturas, certificados, hashes, palavras-passe, autenticação, TLS, protocolos e ataques
 │     ├─ guide.json         título, línguas, formato, páginas e extras

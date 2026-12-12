@@ -1,0 +1,22 @@
+{
+  "name": "Discovering the Universe · Illustrated guide",
+  "description": "What we have found in space and how: planets, dwarf planets, comets, exoplanets, stars, black holes, galaxies, the telescopes on the ground and in orbit, and the probes sent to the planets, the Sun and Mars",
+  "languages": ["en", "pt", "es"],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {"module": "p0", "title": "Cover", "numbered": false},
+    {"module": "p1", "title": "A tour of the Solar System"},
+    {"module": "p2", "title": "Pluto, asteroids and comets"},
+    {"module": "p3", "title": "Planets around other stars"},
+    {"module": "p4", "title": "Stars: how they live and die"},
+    {"module": "p5", "title": "Black holes"},
+    {"module": "p6", "title": "Galaxies and nebulae"},
+    {"module": "p7", "title": "Seeing the invisible"},
+    {"module": "p8", "title": "Space telescopes"},
+    {"module": "p9", "title": "Telescopes on the ground"},
+    {"module": "p10", "title": "Probes to the planets and the Sun"},
+    {"module": "p11", "title": "Landing on Mars"}
+  ],
+  "extras": []
+}

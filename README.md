@@ -2,7 +2,7 @@
 
 English | [Português](README.pt.md)
 
-Generator of illustrated guides (multi-page infographics), with or without analogies, in several languages. Each guide is a folder of its own. The engine and the illustrations (train, devices, symbols, biology, military, logistics, astronomy, security, electricity, spaceflight) are shared by all guides.
+Generator of illustrated guides (multi-page infographics), with or without analogies, in several languages. Each guide is a folder of its own. The engine and the illustrations (train, devices, symbols, biology, military, logistics, astronomy, security, electricity, spaceflight, deep space) are shared by all guides.
 
 Every guide comes out as SVG, PNG (4K by default), vector PDF and HTML (a reader page per guide and language, plus a portal listing all the guides). The texts are written in English; the guides are translated into Portuguese (Portugal) and Spanish (Spain).
 
@@ -84,6 +84,7 @@ simple-guides/
 │  ├─ astronomy.py          starry sky, Sun, Earth with axis and night, Moon, phases, orbits, rays
 │  ├─ electricity.py        pylon, pole, transformer, substation, wind turbine, dam, solar panels, meter, breaker panel
 │  ├─ spaceflight.py        rocket, booster, capsule, re-entry plasma, parachute, Shuttle, station, astronaut, animals, Voyager
+│  ├─ deepspace.py          planets, stars, galaxies, nebulae, black holes, comets, asteroids, telescopes, probes, rover
 │  └─ security.py           padlock, key, door, window, shop, house, mailbox, wax seal, licence, cards, person
 ├─ guides/
 │  ├─ networks-on-rails/    computer networks explained with trains, stations and lines
@@ -91,6 +92,7 @@ simple-guides/
 │  ├─ codecs-and-containers/ audio, image and video codecs, containers, archives, streaming and text
 │  ├─ earth-and-moon/       rotation, revolution, seasons, the Moon's hidden face, phases and eclipses
 │  ├─ electricity-grids/    generation, alternating current, high voltage, voltage levels, substations, distribution and grid balance
+│  ├─ discovering-the-universe/  planets, dwarf planets, exoplanets, stars, black holes, galaxies, telescopes, probes and Mars landers
 │  ├─ humans-in-space/      launch, life in orbit, re-entry, Apollo, the Shuttle and stations, space agencies, the private era and accidents
 │  └─ computer-security/    cryptography, keys, signatures, certificates, hashes, passwords, authentication, TLS, protocols and attacks
 │     ├─ guide.json         title, languages, format, pages and extras
