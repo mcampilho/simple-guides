@@ -1,0 +1,25 @@
+{
+  "name": "Humans in Space · Illustrated guide",
+  "description": "People in space: launch, life in orbit, re-entry, Apollo, the Shuttle and the stations, the space agencies, the private era and the accidents",
+  "languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {"module": "p0", "title": "Cover", "numbered": false},
+    {"module": "p1", "title": "The first travellers"},
+    {"module": "p2", "title": "Getting off the Earth"},
+    {"module": "p3", "title": "Living in space"},
+    {"module": "p4", "title": "Coming back: re-entry"},
+    {"module": "p5", "title": "To the Moon"},
+    {"module": "p6", "title": "The Shuttle and the space stations"},
+    {"module": "p7", "title": "Space programmes of the world"},
+    {"module": "p8", "title": "The private era"},
+    {"module": "p9", "title": "When it went wrong"},
+    {"module": "p10", "title": "How far we have gone"}
+  ],
+  "extras": []
+}

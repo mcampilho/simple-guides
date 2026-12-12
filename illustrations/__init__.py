@@ -11,3 +11,4 @@ from .logistics import *     # noqa: F401,F403
 from .astronomy import *    # noqa: F401,F403
 from .security import *     # noqa: F401,F403
 from .electricity import *  # noqa: F401,F403
+from .spaceflight import *  # noqa: F401,F403

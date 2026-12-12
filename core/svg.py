@@ -97,7 +97,8 @@ def text(x, y, t, size=16, weight=400, color=INK, anchor="start", style="normal"
 
 
 def wrap(t, maxw, size, weight=400):
-    words, lines, cur = T(t).split(), [], ""
+    # split on plain spaces only: a no-break space keeps a number such as "28 000" together
+    words, lines, cur = [w_ for w_ in T(t).split(" ") if w_], [], ""
     for w_ in words:
         cand = (cur + " " + w_).strip()
         if tw(cand, size, weight) <= maxw or not cur:
