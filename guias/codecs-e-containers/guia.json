@@ -1,0 +1,55 @@
+{
+  "nome": "Codecs e containers · Guia ilustrado",
+  "descricao": "Codecs e containers explicados como logística: embalar a mercadoria e despachá-la em contentores",
+  "linguas": [
+    "pt",
+    "en",
+    "es"
+  ],
+  "formato": "16:9",
+  "png_largura": 3840,
+  "paginas": [
+    {
+      "modulo": "p0",
+      "titulo": "Capa",
+      "numerada": false
+    },
+    {
+      "modulo": "p1",
+      "titulo": "Embalar e despachar"
+    },
+    {
+      "modulo": "p2",
+      "titulo": "Vácuo ou concentrado"
+    },
+    {
+      "modulo": "p3",
+      "titulo": "Áudio"
+    },
+    {
+      "modulo": "p4",
+      "titulo": "Imagem"
+    },
+    {
+      "modulo": "p5",
+      "titulo": "Vídeo"
+    },
+    {
+      "modulo": "p6",
+      "titulo": "Os contentores"
+    },
+    {
+      "modulo": "p7",
+      "titulo": "Arquivos e documentos"
+    },
+    {
+      "modulo": "p8",
+      "titulo": "Streaming e texto"
+    },
+    {
+      "modulo": "p9",
+      "titulo": "Qual escolher"
+    }
+  ],
+  "extras": []
+}
