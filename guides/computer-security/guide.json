@@ -1,0 +1,67 @@
+{
+  "name": "Computer security · Illustrated guide",
+  "description": "Cryptography, keys, signatures, certificates, hashes, authentication, TLS, secure protocols and common attacks",
+  "languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {
+      "module": "p0",
+      "title": "Cover",
+      "numbered": false
+    },
+    {
+      "module": "p1",
+      "title": "The house and what we protect"
+    },
+    {
+      "module": "p2",
+      "title": "Symmetric locks"
+    },
+    {
+      "module": "p3",
+      "title": "The letterbox: public and private keys"
+    },
+    {
+      "module": "p4",
+      "title": "Seals and digital signatures"
+    },
+    {
+      "module": "p5",
+      "title": "Licences: certificates"
+    },
+    {
+      "module": "p6",
+      "title": "Hashes: integrity seals"
+    },
+    {
+      "module": "p7",
+      "title": "Storing passwords"
+    },
+    {
+      "module": "p8",
+      "title": "Authentication and authorisation"
+    },
+    {
+      "module": "p9",
+      "title": "The TLS handshake"
+    },
+    {
+      "module": "p10",
+      "title": "Protocols with and without a lock"
+    },
+    {
+      "module": "p11",
+      "title": "Common attacks"
+    },
+    {
+      "module": "p12",
+      "title": "Good habits and sources"
+    }
+  ],
+  "extras": []
+}

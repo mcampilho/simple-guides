@@ -1,0 +1,59 @@
+{
+  "name": "Networks on Rails · Illustrated guide",
+  "description": "Computer networks explained with trains, stations and lines",
+  "languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {
+      "module": "p0",
+      "title": "Cover",
+      "numbered": false
+    },
+    {
+      "module": "p1",
+      "title": "Departure and arrival points"
+    },
+    {
+      "module": "p2",
+      "title": "The technical stations"
+    },
+    {
+      "module": "p3",
+      "title": "The tracks"
+    },
+    {
+      "module": "p4",
+      "title": "The route map"
+    },
+    {
+      "module": "p5",
+      "title": "From the local network to the Internet"
+    },
+    {
+      "module": "p6",
+      "title": "The OSI model"
+    },
+    {
+      "module": "p7",
+      "title": "The TCP/IP model"
+    },
+    {
+      "module": "p8",
+      "title": "The journey of a click"
+    }
+  ],
+  "extras": [
+    {
+      "module": "p5",
+      "title": "Infographic - Networks explained with trains",
+      "arguments": {
+        "standalone": true
+      }
+    }
+  ]
+}

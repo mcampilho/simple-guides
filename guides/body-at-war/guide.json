@@ -1,0 +1,51 @@
+{
+  "name": "The Body at War · Illustrated guide",
+  "description": "How the immune system fights respiratory viruses, told as a war, with the timeline of symptoms",
+  "languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {
+      "module": "p0",
+      "title": "Cover",
+      "numbered": false
+    },
+    {
+      "module": "p1",
+      "title": "The invaders"
+    },
+    {
+      "module": "p2",
+      "title": "The body's army"
+    },
+    {
+      "module": "p3",
+      "title": "The war day by day"
+    },
+    {
+      "module": "p4",
+      "title": "Infiltration and alarm"
+    },
+    {
+      "module": "p5",
+      "title": "The battle at the border"
+    },
+    {
+      "module": "p6",
+      "title": "The counter-attack"
+    },
+    {
+      "module": "p7",
+      "title": "Victory and memory"
+    },
+    {
+      "module": "p8",
+      "title": "Three enemies side by side"
+    }
+  ],
+  "extras": []
+}

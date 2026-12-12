@@ -1,136 +1,149 @@
 # simple-guides
 
-Gerador de guias ilustrados (infográficos em várias páginas), com ou sem analogias, em várias línguas. Cada guia é uma pasta própria. O motor e as ilustrações (comboio, dispositivos, símbolos, biologia, militar, logística, astronomia, segurança, eletricidade) são partilhados por todos os guias.
+English | [Português](README.pt.md)
 
-Cada guia sai em SVG, PNG (4K por omissão) e PDF vetorial.
+Generator of illustrated guides (multi-page infographics), with or without analogies, in several languages. Each guide is a folder of its own. The engine and the illustrations (train, devices, symbols, biology, military, logistics, astronomy, security, electricity) are shared by all guides.
 
-## Requisitos
+Every guide comes out as SVG, PNG (4K by default) and vector PDF. The texts are written in English; the guides are translated into Portuguese (Portugal) and Spanish (Spain).
 
-- Python 3.8 ou mais recente. Só usa a biblioteca padrão.
-- `rsvg-convert` (librsvg), para gerar PNG e PDF:
+## Requirements
+
+- Python 3.8 or newer. Only the standard library is used.
+- `rsvg-convert` (librsvg), to produce PNG and PDF:
   - Debian/Ubuntu: `sudo apt install librsvg2-bin`
   - macOS: `brew install librsvg`
-  - Windows: MSYS2 (`pacman -S mingw-w64-x86_64-librsvg`) ou WSL
-- Fonte **Inter** instalada (https://rsms.me/inter/).
+  - Windows: MSYS2 (`pacman -S mingw-w64-x86_64-librsvg`) or WSL
+- The **Inter** font installed (https://rsms.me/inter/).
 
-Sem `rsvg-convert`, o programa gera só os SVG.
+Without `rsvg-convert` the program produces only the SVG files.
 
-## Utilização
+## Usage
 
 ```bash
-python3 gerar.py --listar                                  # guias disponíveis
-python3 gerar.py                                           # todos os guias, todas as línguas
-python3 gerar.py --guia redes-sobre-carris --lingua en     # um guia, uma língua
-python3 gerar.py --guia redes-sobre-carris --sem-pdf
-python3 gerar.py --novo energia-em-casa --titulo "Energia em casa · Guia ilustrado"
-python3 gerar.py --guia energia-em-casa --recolher         # lista os textos a traduzir
+python3 generate.py --list                                 # available guides
+python3 generate.py                                        # every guide, every language
+python3 generate.py --guide networks-on-rails --lang pt    # one guide, one language
+python3 generate.py --guide networks-on-rails --no-pdf
+python3 generate.py --new energy-at-home --title "Energy at home · Illustrated guide"
+python3 generate.py --guide energy-at-home --collect       # list the texts to translate
 ```
 
-| Opção | O que faz |
+| Option | What it does |
 |---|---|
-| `--guia A B` | Guias a gerar (por omissão, todos) |
-| `--lingua pt en` | Línguas (por omissão, as do `guia.json`) |
-| `--saida PASTA` | Pasta de saída (por omissão, `saida/`) |
-| `--sem-png`, `--sem-pdf` | Não gera PNG ou PDF |
-| `--sem-verificar` | Desliga a verificação de transbordo |
-| `--recolher` | Atualiza `i18n/_frases.json` do guia com todos os textos em português |
-| `--novo NOME` | Cria um guia novo a partir de `modelos/novo-guia` |
-| `--listar` | Mostra os guias e as suas línguas |
+| `--guide A B` | Guides to generate (default: all) |
+| `--lang pt en` | Languages (default: those in `guide.json`) |
+| `--output FOLDER` | Output folder (default: `output/`) |
+| `--no-png`, `--no-pdf` | Skip the PNG or the PDF files |
+| `--no-check` | Turn off the text-overflow check |
+| `--collect` | Update the guide's `i18n/_phrases.json` with every base-language text |
+| `--new NAME` | Create a new guide from `templates/new-guide` |
+| `--list` | Show the guides and their languages |
 
-O resultado fica em `saida/<guia>/<língua>/`: o PDF, a pasta `png/` e a pasta `svg/`. Os extras, como o infográfico isolado, também lá ficam.
+The result goes to `output/<guide>/<language>/`: the PDF, the `png/` folder and the `svg/` folder. Extras, such as the standalone infographic, go there too.
 
-No fim de cada guia e língua, o programa avisa de duas coisas:
+At the end of each guide and language the program warns about two things:
 
-- **Frases sem tradução.** Essas frases aparecem em português.
-- **Possíveis transbordos.** São textos que saem de uma caixa ou ficam encostados à margem. A verificação mede a largura real dos carateres da Inter (`nucleo/larguras_inter.json`). Confirme cada aviso no PNG e, em geral, resolva-o encurtando o texto.
+- **Untranslated phrases.** They appear in English.
+- **Possible overflows.** These are texts that leave a box or touch its margin. The check measures the real character widths of Inter (`core/inter_widths.json`). Check each warning in the PNG and, usually, fix it by shortening the text.
 
-## Estrutura
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+They check the translation layers, that every phrase of every guide is translated and no table has unused keys, that the phrase lists are up to date, and that every guide (and the template) builds in every language with no warnings.
+
+## Structure
 
 ```
 simple-guides/
-├─ gerar.py                 programa principal
-├─ nucleo/                  motor, igual para todos os guias
-│  ├─ paleta.py             cores neutras (GREEN, BLUE, TEAL…)
-│  ├─ i18n.py               tradução por camadas
-│  ├─ svg.py                texto, quebra de linha, formas, página, formatos, verificação
-│  ├─ layout.py             cabeçalho, rodapé, cartões
-│  ├─ larguras_inter.json   larguras dos carateres (só para a verificação)
-│  └─ i18n/en.json, es.json textos comuns (ex.: "Parte {n} de {total}")
-├─ ilustracoes/             desenhos partilhados entre guias
-│  ├─ comboio.py            carris, vagões, locomotiva, comboio completo, comboio virado à direita
-│  ├─ dispositivos.py       pc, portátil, telemóvel, tablet, tv, raspberry, tomada, impressora, servidor
-│  ├─ simbolos.py           casa, wifi, nuvem, aviso, estação
-│  ├─ biologia.py           vírus, anticorpo, célula, revestimento das vias respiratórias
-│  ├─ militar.py            capacete, estrela, sirene, quartel, fábrica, medalha, mira
-│  ├─ logistica.py          contentor, navio, camião, saco a vácuo, máquina de embalar, manifesto
-│  ├─ astronomia.py         céu estrelado, Sol, Terra com eixo e noite, Lua, fases, órbitas, raios
-│  ├─ eletricidade.py       torre de alta tensão, poste, transformador, subestação, aerogerador, barragem, painéis solares, contador, quadro
-│  └─ seguranca.py          cadeado, chave, porta, janela, loja, casa, caixa do correio, selo de lacre, alvará, cartões, pessoa
-├─ guias/
-│  ├─ redes-sobre-carris/   um guia = uma pasta
-│  ├─ corpo-em-guerra/      sistema imunitário contra vírus respiratórios
-│  ├─ codecs-e-containers/  codecs de áudio, imagem e vídeo, contentores, arquivos, streaming e texto
-│  ├─ terra-e-lua/          rotação, translação, estações, a face escondida da Lua, fases e eclipses
-│  ├─ redes-eletricas/      produção, corrente alternada, alta tensão, níveis de tensão, subestações, distribuição e equilíbrio da rede
-│  └─ seguranca-informatica/ criptografia, chaves, assinaturas, certificados, hashes, palavras-passe, autenticação, TLS, protocolos e ataques
-│     ├─ guia.json          título, línguas, formato, páginas e extras
-│     ├─ local.py           cores e desenhos só deste guia
-│     ├─ paginas/p0.py …    uma função build(path) por página
-│     └─ i18n/              traduções deste guia
-├─ modelos/novo-guia/       esqueleto usado por --novo
-└─ saida/                   resultados (pode apagar à vontade)
+├─ generate.py              main program
+├─ core/                    engine, the same for every guide
+│  ├─ palette.py            neutral colours (GREEN, BLUE, TEAL…)
+│  ├─ i18n.py               layered translation and the central list of languages
+│  ├─ svg.py                text, line wrapping, shapes, page, formats, overflow check
+│  ├─ layout.py             header, footer, cards
+│  ├─ inter_widths.json     character widths (only for the check)
+│  └─ i18n/pt.json, es.json common texts (e.g. "Part {n} of {total}")
+├─ illustrations/           drawings shared between guides
+│  ├─ train.py              rails, wagons, locomotive, complete train, right-facing train
+│  ├─ devices.py            pc, laptop, phone, tablet, tv, raspberry, socket, printer, server
+│  ├─ symbols.py            house, wifi, cloud, warning, station
+│  ├─ biology.py            virus, antibody, cell, airway lining
+│  ├─ military.py           helmet, star, siren, barracks, factory, medal, crosshair
+│  ├─ logistics.py          container, ship, lorry, vacuum bag, packing machine, manifest
+│  ├─ astronomy.py          starry sky, Sun, Earth with axis and night, Moon, phases, orbits, rays
+│  ├─ electricity.py        pylon, pole, transformer, substation, wind turbine, dam, solar panels, meter, breaker panel
+│  └─ security.py           padlock, key, door, window, shop, house, mailbox, wax seal, licence, cards, person
+├─ guides/
+│  ├─ networks-on-rails/    computer networks explained with trains, stations and lines
+│  ├─ body-at-war/          the immune system against respiratory viruses
+│  ├─ codecs-and-containers/ audio, image and video codecs, containers, archives, streaming and text
+│  ├─ earth-and-moon/       rotation, revolution, seasons, the Moon's hidden face, phases and eclipses
+│  ├─ electricity-grids/    generation, alternating current, high voltage, voltage levels, substations, distribution and grid balance
+│  └─ computer-security/    cryptography, keys, signatures, certificates, hashes, passwords, authentication, TLS, protocols and attacks
+│     ├─ guide.json         title, languages, format, pages and extras
+│     ├─ local.py           colours and drawings for this guide only
+│     ├─ pages/p0.py …      one build(path) function per page
+│     └─ i18n/              translations of this guide
+├─ templates/new-guide/     skeleton used by --new
+├─ tests/                   unit tests
+└─ output/                  results (ignored by git; delete freely)
 ```
 
-As páginas começam sempre assim:
+Pages always start like this:
 
 ```python
-from nucleo import *        # motor e paleta
-from ilustracoes import *   # desenhos partilhados
-from ..local import *       # o que é só deste guia (tem prioridade)
+from core import *            # engine and palette
+from illustrations import *   # shared drawings
+from ..local import *         # what belongs to this guide only (takes priority)
 ```
 
-## O ficheiro guia.json
+## The guide.json file
 
 ```json
 {
-  "nome": "Redes sobre carris · Guia ilustrado",
-  "linguas": ["pt", "en", "es"],
-  "formato": "16:9",
-  "png_largura": 3840,
-  "paginas": [
-    {"modulo": "p0", "titulo": "Capa", "numerada": false},
-    {"modulo": "p1", "titulo": "Pontos de partida e de chegada"}
+  "name": "Networks on Rails · Illustrated guide",
+  "description": "Computer networks explained with trains, stations and lines",
+  "languages": ["en", "pt", "es"],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {"module": "p0", "title": "Cover", "numbered": false},
+    {"module": "p1", "title": "Departure and arrival points"}
   ],
   "extras": [
-    {"modulo": "p5", "titulo": "Infográfico - Redes explicadas com comboios", "argumentos": {"standalone": true}}
+    {"module": "p5", "title": "Infographic - Networks explained with trains", "arguments": {"standalone": true}}
   ]
 }
 ```
 
-- **Nomes dos ficheiros.** Os títulos (traduzidos) dão os nomes aos ficheiros de cada página, sem acentos.
-- **Total de partes.** O "Parte n de N" conta as páginas com `"numerada"` diferente de `false`.
-- **Formatos.** Há três: `16:9` (1920×1080), `A4` (vertical) e `A4-horizontal`. As coordenadas das páginas dependem do formato, por isso escolha-o antes de desenhar. As variáveis `W` e `H` dão a largura e a altura da página.
-- **Extras.** São desenhos fora do PDF, gerados pela função `build` de um módulo com os argumentos indicados.
+- **File names.** The (translated) titles give the file names of each page, without accents.
+- **Total of parts.** "Part n of N" counts the pages whose `"numbered"` is not `false`.
+- **Formats.** There are three: `16:9` (1920×1080), `A4` (portrait) and `A4-landscape`. Page coordinates depend on the format, so choose it before drawing. The variables `W` and `H` give the page width and height.
+- **Extras.** These are drawings outside the PDF, produced by the `build` function of a module with the given arguments.
 
-## Criar um guia novo
+## Creating a new guide
 
-1. `python3 gerar.py --novo nome-do-guia --titulo "Título · Guia ilustrado"`
-2. Edite `guias/nome-do-guia/guia.json` e as páginas em `paginas/`. O modelo traz uma capa e uma página de exemplo.
-3. Escreva os textos em português diretamente nas chamadas `text()`, `para()`, `bullets()`, `pill()` e afins.
-4. Corra `python3 gerar.py --guia nome-do-guia --recolher` e traduza `i18n/en.json` e `i18n/es.json`. O formato é `"texto em português": "tradução"`.
-5. Gere e reveja os avisos.
+1. `python3 generate.py --new guide-name --title "Title · Illustrated guide"`
+2. Edit `guides/guide-name/guide.json` and the pages in `pages/`. The template brings a cover and an example page.
+3. Write the texts in English directly in the calls to `text()`, `para()`, `bullets()`, `pill()` and the like.
+4. Run `python3 generate.py --guide guide-name --collect`, list the translations in `i18n/_table.py` and run `python3 i18n/_generate_json.py` to produce `pt.json` and `es.json`.
+5. Generate, review the warnings and run the tests.
 
-## Partilhar desenhos entre guias
+## Sharing drawings between guides
 
-- Um desenho que só faz sentido num guia fica no `local.py` desse guia.
-- Quando outro guia precisar dele, mova-o para `ilustracoes/`. Retire-lhe tudo o que for do tema: rótulos, etiquetas e cores passam a ser parâmetros. O `local.py` de cada guia pode então ter uma pequena função com os valores do tema.
-- Exemplo: o comboio partilhado não sabe nada de redes. O guia de redes chama `hero_train` com "Pacote de dados" e a etiqueta "IP de destino".
-- Cores: use os nomes neutros da `paleta.py`. No `local.py`, dê-lhes nomes com significado (no guia de redes, `LAN = GREEN` e `ROUTER = TEAL`).
-- Para usar setas numa cor nova, chame `add_marker("#rrggbb")` antes de `begin()`.
+- A drawing that only makes sense in one guide stays in that guide's `local.py`.
+- When another guide needs it, move it to `illustrations/`. Strip everything that belongs to the theme: labels, tags and colours become parameters. Each guide's `local.py` can then have a small function with the theme's values.
+- Example: the shared train knows nothing about networks. The networks guide calls `hero_train` with "Data packet" and the tag "Destination IP".
+- Colours: use the neutral names of `palette.py`. In `local.py`, give them meaningful names (in the networks guide, `LAN = GREEN` and `ROUTER = TEAL`).
+- To use arrows in a new colour, call `add_marker("#rrggbb")` before `begin()`.
 
-## Traduções
+## Translations
 
-- A chave é sempre o texto em português.
-- A procura vai primeiro a `guias/<guia>/i18n/<língua>.json` e depois a `nucleo/i18n/<língua>.json`.
-- Para acrescentar uma língua (por exemplo `fr`): crie `fr.json` no guia e em `nucleo/i18n/` e junte `"fr"` às `linguas` do `guia.json`.
-- O guia de redes tem uma tabela-mestra em `i18n/_tabela.py`. `python3 i18n/_gerar_json.py` volta a gerar `en.json` e `es.json` a partir dela. Os outros guias podem editar os JSON diretamente.
+- The base language is English: the key is always the English text written in the pages.
+- Two identical English phrases that must translate differently get a context suffix, e.g. `"mild"` and `"mild@@plural"`. The suffix (everything from `@@`) is never shown.
+- Lookup goes first to `guides/<guide>/i18n/<language>.json` and then to `core/i18n/<language>.json`. For English, the files are optional overrides (an empty text hides a phrase).
+- The central list of languages is `LANGUAGES` in `core/i18n.py`. To add one (for example `fr`): add it there, create `fr.json` in each guide and in `core/i18n/`, and add `"fr"` to the `languages` of each `guide.json`.
+- Each guide has a master table in `i18n/_table.py` ({English: (pt-PT, es-ES)}). `python3 i18n/_generate_json.py` regenerates `pt.json` and `es.json` from it and reports missing or unused keys.

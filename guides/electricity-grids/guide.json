@@ -1,0 +1,51 @@
+{
+  "name": "Electricity grids · Illustrated guide",
+  "description": "From generation to our homes: power stations, alternating current, high voltage, substations and distribution",
+  "languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {
+      "module": "p0",
+      "title": "Cover",
+      "numbered": false
+    },
+    {
+      "module": "p1",
+      "title": "From motion to electricity"
+    },
+    {
+      "module": "p2",
+      "title": "Power stations and energy sources"
+    },
+    {
+      "module": "p3",
+      "title": "Direct and alternating current"
+    },
+    {
+      "module": "p4",
+      "title": "Why high voltage"
+    },
+    {
+      "module": "p5",
+      "title": "The voltage levels"
+    },
+    {
+      "module": "p6",
+      "title": "Substations and transformers"
+    },
+    {
+      "module": "p7",
+      "title": "Right to our home"
+    },
+    {
+      "module": "p8",
+      "title": "Balance, numbers and sources"
+    }
+  ],
+  "extras": []
+}

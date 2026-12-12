@@ -1,0 +1,12 @@
+{
+  "name": "New guide · Illustrated guide",
+  "description": "One sentence about the guide's topic",
+  "languages": ["en", "pt", "es"],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {"module": "p0", "title": "Cover", "numbered": false},
+    {"module": "p1", "title": "First page"}
+  ],
+  "extras": []
+}

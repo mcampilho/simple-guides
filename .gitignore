@@ -1,3 +1,7 @@
-saida/
+output/
 __pycache__/
 *.pyc
+
+# tests/ may also hold loose local files; only the unit tests are tracked
+tests/*
+!tests/test_*.py

@@ -1,0 +1,55 @@
+{
+  "name": "Codecs and containers · Illustrated guide",
+  "description": "Codecs and containers explained as logistics: packing the goods and shipping them in containers",
+  "languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "format": "16:9",
+  "png_width": 3840,
+  "pages": [
+    {
+      "module": "p0",
+      "title": "Cover",
+      "numbered": false
+    },
+    {
+      "module": "p1",
+      "title": "Pack and ship"
+    },
+    {
+      "module": "p2",
+      "title": "Vacuum-packed or concentrated"
+    },
+    {
+      "module": "p3",
+      "title": "Audio"
+    },
+    {
+      "module": "p4",
+      "title": "Images"
+    },
+    {
+      "module": "p5",
+      "title": "Video"
+    },
+    {
+      "module": "p6",
+      "title": "The containers"
+    },
+    {
+      "module": "p7",
+      "title": "Archives and documents"
+    },
+    {
+      "module": "p8",
+      "title": "Streaming and text"
+    },
+    {
+      "module": "p9",
+      "title": "Which one to choose"
+    }
+  ],
+  "extras": []
+}
