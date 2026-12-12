@@ -429,6 +429,7 @@ T = {
  'plays almost anything; Tools › Codec Information': ('toca quase tudo; Ferramentas › Informação do codec', 'reproduce casi todo; Herramientas › Información del códec'),
  'reads the magic number and tells you what the file is': ('lê o número mágico e diz o que o ficheiro é', 'lee el número mágico y dice qué es el archivo'),
  'General recommendations for 2026; the best format always depends on who will open the file.': ('Recomendações gerais para 2026; o melhor formato depende sempre de quem vai abrir o ficheiro.', 'Recomendaciones generales para 2026; el mejor formato depende siempre de quién vaya a abrir el archivo.'),
+ 'Codecs and containers explained as logistics: packing the goods and shipping them in containers': ('Codecs e containers explicados como logística: embalar a mercadoria e despachá-la em contentores', 'Códecs y contenedores explicados como logística: empaquetar la mercancía y despacharla en contenedores'),
 }
 
 # Overrides of the base language itself (an empty text hides the phrase in English).

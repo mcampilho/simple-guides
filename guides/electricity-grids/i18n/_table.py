@@ -346,6 +346,7 @@ T = {
  '230 V · 400 V': ('230 V · 400 V', '230 V · 400 V'),
  '60 · 30 · 15 · 10 kV': ('60 · 30 · 15 · 10 kV', '60 · 30 · 15 · 10 kV'),
  '400 · 220 · 150 kV': ('400 · 220 · 150 kV', '400 · 220 · 150 kV'),
+ 'From generation to our homes: power stations, alternating current, high voltage, substations and distribution': ('Da produção às nossas casas: centrais, corrente alternada, alta tensão, subestações e distribuição', 'De la producción a nuestras casas: centrales, corriente alterna, alta tensión, subestaciones y distribución'),
 }
 
 # Overrides of the base language itself (an empty text hides the phrase in English).

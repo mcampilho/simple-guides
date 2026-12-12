@@ -431,6 +431,7 @@ T = {
  'advice for the public in the UK and EU': ('conselhos para o público em Portugal e na UE', 'consejos para el público en España y la UE'),
  "No lock is perfect: the aim is to be a harder house than the neighbour's, and to know what to do if someone gets in.": ('Nenhuma fechadura é perfeita: o objetivo é ser uma casa mais difícil do que a do vizinho, e saber o que fazer se alguém entrar.', 'Ninguna cerradura es perfecta: el objetivo es ser una casa más difícil que la del vecino, y saber qué hacer si alguien entra.'),
  'ncsc.gov.uk · enisa.europa.eu': ('cncs.gov.pt · enisa.europa.eu', 'incibe.es · enisa.europa.eu'),
+ 'Cryptography, keys, signatures, certificates, hashes, authentication, TLS, secure protocols and common attacks': ('Criptografia, chaves, assinaturas, certificados, hashes, autenticação, TLS, protocolos seguros e ataques comuns', 'Criptografía, claves, firmas, certificados, hashes, autenticación, TLS, protocolos seguros y ataques comunes'),
 }
 
 # Overrides of the base language itself (an empty text hides the phrase in English).

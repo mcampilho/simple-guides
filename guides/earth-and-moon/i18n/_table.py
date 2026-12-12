@@ -279,6 +279,7 @@ T = {
  '23.44°': ('23,44°', '23,44°'),
  '66.56°': ('66,56°', '66,56°'),
  '5.1°': ('5,1°', '5,1°'),
+ "Earth's rotation and revolution, tilt and seasons, the Moon, its phases and eclipses": ('Rotação e translação da Terra, inclinação e estações, a Lua, as suas fases e os eclipses', 'Rotación y traslación de la Tierra, inclinación y estaciones, la Luna, sus fases y los eclipses'),
 }
 
 # Overrides of the base language itself (an empty text hides the phrase in English).

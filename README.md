@@ -4,7 +4,7 @@ English | [Português](README.pt.md)
 
 Generator of illustrated guides (multi-page infographics), with or without analogies, in several languages. Each guide is a folder of its own. The engine and the illustrations (train, devices, symbols, biology, military, logistics, astronomy, security, electricity) are shared by all guides.
 
-Every guide comes out as SVG, PNG (4K by default) and vector PDF. The texts are written in English; the guides are translated into Portuguese (Portugal) and Spanish (Spain).
+Every guide comes out as SVG, PNG (4K by default), vector PDF and HTML (a reader page per guide and language, plus a portal listing all the guides). The texts are written in English; the guides are translated into Portuguese (Portugal) and Spanish (Spain).
 
 ## Requirements
 
@@ -35,11 +35,14 @@ python3 generate.py --guide energy-at-home --collect       # list the texts to t
 | `--output FOLDER` | Output folder (default: `output/`) |
 | `--no-png`, `--no-pdf` | Skip the PNG or the PDF files |
 | `--no-check` | Turn off the text-overflow check |
+| `--no-html` | Skip the HTML reader pages and the portal |
 | `--collect` | Update the guide's `i18n/_phrases.json` with every base-language text |
 | `--new NAME` | Create a new guide from `templates/new-guide` |
 | `--list` | Show the guides and their languages |
 
-The result goes to `output/<guide>/<language>/`: the PDF, the `png/` folder and the `svg/` folder. Extras, such as the standalone infographic, go there too.
+The result goes to `output/<guide>/<language>/`: the PDF, `index.html` (the guide to read in the browser), the `png/` folder and the `svg/` folder. Extras, such as the standalone infographic, go there too.
+
+The portal is `output/index.html` (also `index.pt.html` and `index.es.html`): it lists the guides that were built, with their cover and a link to read each one. The pages are self-contained (inline SVG, no external files), so they work from a folder, from any web server or from GitHub Pages. Reader keys: left/right arrows (or `k`/`j`) change page and `f` toggles fit-to-screen.
 
 At the end of each guide and language the program warns about two things:
 
@@ -64,6 +67,7 @@ simple-guides/
 │  ├─ i18n.py               layered translation and the central list of languages
 │  ├─ svg.py                text, line wrapping, shapes, page, formats, overflow check
 │  ├─ layout.py             header, footer, cards
+│  ├─ web.py                HTML reader page and portal
 │  ├─ inter_widths.json     character widths (only for the check)
 │  └─ i18n/pt.json, es.json common texts (e.g. "Part {n} of {total}")
 ├─ illustrations/           drawings shared between guides

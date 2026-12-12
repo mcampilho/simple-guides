@@ -425,5 +425,6 @@
  "NCSC and ENISA": "INCIBE y ENISA",
  "advice for the public in the UK and EU": "consejos para el público en España y la UE",
  "No lock is perfect: the aim is to be a harder house than the neighbour's, and to know what to do if someone gets in.": "Ninguna cerradura es perfecta: el objetivo es ser una casa más difícil que la del vecino, y saber qué hacer si alguien entra.",
- "ncsc.gov.uk · enisa.europa.eu": "incibe.es · enisa.europa.eu"
+ "ncsc.gov.uk · enisa.europa.eu": "incibe.es · enisa.europa.eu",
+ "Cryptography, keys, signatures, certificates, hashes, authentication, TLS, secure protocols and common attacks": "Criptografía, claves, firmas, certificados, hashes, autenticación, TLS, protocolos seguros y ataques comunes"
 }

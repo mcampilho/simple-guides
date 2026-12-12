@@ -1,3 +1,16 @@
 {
- "Part {n} of {total}": "Parte {n} de {total}"
+ "Part {n} of {total}": "Parte {n} de {total}",
+ "Illustrated guides": "Guías ilustradas",
+ "Pick a guide to read it here in the browser.": "Elige una guía para leerla aquí, en el navegador.",
+ "Open guide": "Abrir guía",
+ "{n} pages": "{n} páginas",
+ "Download PDF": "Descargar PDF",
+ "All guides": "Todas las guías",
+ "Language": "Idioma",
+ "Jump to page": "Ir a la página",
+ "Previous page": "Página anterior",
+ "Next page": "Página siguiente",
+ "Fit to screen": "Ajustar a la pantalla",
+ "Fit to width": "Ajustar al ancho",
+ "Made with simple-guides": "Hecho con simple-guides"
 }

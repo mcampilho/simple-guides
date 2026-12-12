@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import core                           # noqa: E402
-from core import i18n, layout, svg    # noqa: E402
+from core import i18n, layout, svg, web  # noqa: E402
 
 GUIDES_DIR = os.path.join(HERE, "guides")
 TEMPLATE_DIR = os.path.join(HERE, "templates", "new-guide")
@@ -90,7 +90,7 @@ def prepare(slug):
 
 
 # ------------------------------------------------------------ generation
-def build(slug, lang, outdir, png=True, pdf=True, check=True):
+def build(slug, lang, outdir, png=True, pdf=True, check=True, html=True):
     """Build one guide in one language. Returns (untranslated phrases, overflow warnings)."""
     cfg, pages, extras = prepare(slug)
     i18n.set_lang(lang, [os.path.join(GUIDES_DIR, slug, "i18n")])
@@ -122,6 +122,9 @@ def build(slug, lang, outdir, png=True, pdf=True, check=True):
         pdf_path = os.path.join(base, safe_name(i18n.T(cfg["name"])) + ".pdf")
         subprocess.run([rsvg, "-f", "pdf", "-o", pdf_path] + page_svgs, check=True)
 
+    if html:
+        write_reader(slug, lang, cfg, pages, page_svgs, base)
+
     tag = f"[{slug} · {lang}]"
     missing = sorted(i18n.MISSING)
     warnings = list(svg.WARNINGS) if check else []
@@ -138,6 +141,69 @@ def build(slug, lang, outdir, png=True, pdf=True, check=True):
     return missing, warnings
 
 
+def pdf_name(cfg):
+    return safe_name(i18n.T(cfg["name"])) + ".pdf"
+
+
+def portal_name(lang):
+    return "index.html" if lang == i18n.BASE else f"index.{lang}.html"
+
+
+def write_reader(slug, lang, cfg, pages, page_svgs, base):
+    """Write <output>/<guide>/<lang>/index.html: the whole guide in one reading page."""
+    T = i18n.T
+    content, n = [], 0
+    for (mod, p), path in zip(pages, page_svgs):
+        title = T(p["title"])
+        if p.get("numbered", True):
+            n += 1
+            label = f"{n}. {title}"
+        else:
+            label = title
+        with open(path, encoding="utf-8") as f:
+            content.append((label, title, f.read()))
+    hrefs = {code: f"../{code}/index.html" for code in cfg["languages"]}
+    pdf = pdf_name(cfg)
+    page = web.reader_page(lang, T(cfg["name"]), content, hrefs, f"../../{portal_name(lang)}",
+                           pdf if os.path.exists(os.path.join(base, pdf)) else None)
+    with open(os.path.join(base, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+
+
+def build_portal(outdir):
+    """Write the guide list (one page per language) next to the built guides."""
+    built = {}
+    for slug in list_guides():
+        cfg = load_config(slug)
+        langs = [l for l in cfg["languages"] if os.path.exists(os.path.join(outdir, slug, l, "index.html"))]
+        if langs:
+            built[slug] = (cfg, langs)
+    if not built:
+        return
+    portal_langs = [l for l in i18n.LANGUAGES if any(l in langs for _, langs in built.values())]
+    hrefs = {l: portal_name(l) for l in portal_langs}
+    for lang in portal_langs:
+        entries = []
+        for slug, (cfg, langs) in built.items():
+            use = lang if lang in langs else i18n.BASE
+            c, pages, _ = prepare(slug)
+            i18n.set_lang(use, [os.path.join(GUIDES_DIR, slug, "i18n")])
+            base = os.path.join(outdir, slug, use)
+            title0 = i18n.T(c["pages"][0]["title"])
+            entries.append({
+                "name": i18n.T(c["name"]),
+                "description": i18n.T(c["description"]) if c.get("description") else "",
+                "href": f"{slug}/{use}/index.html",
+                "cover": f"{slug}/{use}/svg/00 {safe_name(title0)}.svg",
+                "pages": len(c["pages"]),
+                "pdf": f"{slug}/{use}/{pdf_name(c)}" if os.path.exists(os.path.join(base, pdf_name(c))) else None,
+            })
+        i18n.set_lang(lang)
+        with open(os.path.join(outdir, portal_name(lang)), "w", encoding="utf-8", newline="\n") as f:
+            f.write(web.portal_page(lang, entries, hrefs))
+    print(f"Portal: {os.path.join(outdir, portal_name(i18n.BASE))}")
+
+
 def phrases_of(slug, outdir):
     """Every base-language phrase the guide asks the translator for, in order of appearance."""
     cfg, pages, extras = prepare(slug)
@@ -145,6 +211,8 @@ def phrases_of(slug, outdir):
     i18n.SEEN.clear()
     tmp = os.path.join(outdir, "_tmp"); os.makedirs(tmp, exist_ok=True)
     i18n.T(cfg["name"])
+    if cfg.get("description"):
+        i18n.T(cfg["description"])
     for i, (mod, p) in enumerate(pages + extras):
         i18n.T(p["title"])
         mod.build(os.path.join(tmp, f"{i}.svg"), **p.get("arguments", {}))
@@ -200,6 +268,7 @@ def main():
     ap.add_argument("--no-png", action="store_true", help="do not generate PNG files")
     ap.add_argument("--no-pdf", action="store_true", help="do not generate the PDF")
     ap.add_argument("--no-check", action="store_true", help="do not look for overflowing text")
+    ap.add_argument("--no-html", action="store_true", help="do not generate the HTML reader and the portal")
     ap.add_argument("--collect", action="store_true", help="update i18n/_phrases.json of each guide")
     ap.add_argument("--list", action="store_true", help="show the available guides")
     ap.add_argument("--new", metavar="NAME", help="create a new guide from the template")
@@ -223,7 +292,9 @@ def main():
             collect(g, args.output)
             continue
         for lang in args.lang or load_config(g)["languages"]:
-            build(g, lang, args.output, not args.no_png, not args.no_pdf, not args.no_check)
+            build(g, lang, args.output, not args.no_png, not args.no_pdf, not args.no_check, not args.no_html)
+    if not args.collect and not args.no_html:
+        build_portal(args.output)
 
 
 if __name__ == "__main__":

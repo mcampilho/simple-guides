@@ -97,6 +97,31 @@ class Guides(unittest.TestCase):
             self.assertTrue(set(generate.load_config(slug)["languages"]) <= set(i18n.LANGUAGES), slug)
 
 
+class Html(unittest.TestCase):
+    def test_reader_pages_and_portal(self):
+        slug = generate.list_guides()[0]
+        cfg = generate.load_config(slug)
+        with tempfile.TemporaryDirectory() as tmp:
+            for lang in cfg["languages"]:
+                generate.build(slug, lang, tmp, png=False, pdf=False)
+            generate.build_portal(tmp)
+            for lang in cfg["languages"]:
+                with self.subTest(lang=lang):
+                    page = open(os.path.join(tmp, slug, lang, "index.html"), encoding="utf-8").read()
+                    self.assertEqual(page.count('<section class="page"'), len(cfg["pages"]))
+                    self.assertIn(f'<html lang="{lang}">', page)
+                    self.assertNotIn('<svg xmlns="http://www.w3.org/2000/svg" width=', page)  # CSS scales it
+                    self.assertNotIn("@@", page)
+                    portal = open(os.path.join(tmp, generate.portal_name(lang)), encoding="utf-8").read()
+                    self.assertIn(f"{slug}/{lang}/index.html", portal)
+
+    def test_no_html_option_writes_nothing(self):
+        slug = generate.list_guides()[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            generate.build(slug, i18n.BASE, tmp, png=False, pdf=False, html=False)
+            self.assertFalse(os.path.exists(os.path.join(tmp, slug, i18n.BASE, "index.html")))
+
+
 class Template(unittest.TestCase):
     def test_template_builds_as_a_guide(self):
         old = generate.GUIDES_DIR

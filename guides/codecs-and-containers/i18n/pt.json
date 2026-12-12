@@ -423,5 +423,6 @@
  "the same on the command line (comes with FFmpeg)": "o mesmo na linha de comandos (vem com o FFmpeg)",
  "plays almost anything; Tools › Codec Information": "toca quase tudo; Ferramentas › Informação do codec",
  "reads the magic number and tells you what the file is": "lê o número mágico e diz o que o ficheiro é",
- "General recommendations for 2026; the best format always depends on who will open the file.": "Recomendações gerais para 2026; o melhor formato depende sempre de quem vai abrir o ficheiro."
+ "General recommendations for 2026; the best format always depends on who will open the file.": "Recomendações gerais para 2026; o melhor formato depende sempre de quem vai abrir o ficheiro.",
+ "Codecs and containers explained as logistics: packing the goods and shipping them in containers": "Codecs e containers explicados como logística: embalar a mercadoria e despachá-la em contentores"
 }

@@ -538,5 +538,6 @@
  "Steps 1 to 3 only repeat when needed; steps 4 to 6 happen on every visit to a website": "Los pasos 1 a 3 solo se repiten cuando hace falta; los pasos 4 a 6 ocurren en cada visita a una web",
  "Infographic - Networks explained with trains": "Infografía - Redes explicadas con trenes",
  "Computer networks explained with trains": "Redes informáticas explicadas con trenes",
- "A railway analogy: LAN, Internet, switch, VLAN, subnet, router, NAT and bridge": "Una analogía ferroviaria: LAN, Internet, switch, VLAN, subred, router, NAT y bridge"
+ "A railway analogy: LAN, Internet, switch, VLAN, subnet, router, NAT and bridge": "Una analogía ferroviaria: LAN, Internet, switch, VLAN, subred, router, NAT y bridge",
+ "Computer networks explained with trains, stations and lines": "Redes de ordenadores explicadas con trenes, estaciones y líneas"
 }

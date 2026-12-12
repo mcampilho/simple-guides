@@ -544,6 +544,7 @@ T = {
  'Infographic - Networks explained with trains': ('Infográfico - Redes explicadas com comboios', 'Infografía - Redes explicadas con trenes'),
  'Computer networks explained with trains': ('Redes de computadores explicadas com comboios', 'Redes informáticas explicadas con trenes'),
  'A railway analogy: LAN, Internet, switch, VLAN, subnet, router, NAT and bridge': ('Uma analogia ferroviária: LAN, Internet, switch, VLAN, subnet, router, NAT e bridge', 'Una analogía ferroviaria: LAN, Internet, switch, VLAN, subred, router, NAT y bridge'),
+ 'Computer networks explained with trains, stations and lines': ('Redes de computadores explicadas com comboios, estações e linhas', 'Redes de ordenadores explicadas con trenes, estaciones y líneas'),
 }
 
 # Overrides of the base language itself (an empty text hides the phrase in English).

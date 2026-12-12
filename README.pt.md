@@ -4,7 +4,7 @@
 
 Gerador de guias ilustrados (infográficos em várias páginas), com ou sem analogias, em várias línguas. Cada guia é uma pasta própria. O motor e as ilustrações (comboio, dispositivos, símbolos, biologia, militar, logística, astronomia, segurança, eletricidade) são partilhados por todos os guias.
 
-Cada guia sai em SVG, PNG (4K por omissão) e PDF vetorial. Os textos escrevem-se em inglês; os guias são traduzidos para português (Portugal) e espanhol (Espanha).
+Cada guia sai em SVG, PNG (4K por omissão), PDF vetorial e HTML (uma página de leitura por guia e língua, mais um portal com a lista de todos os guias). Os textos escrevem-se em inglês; os guias são traduzidos para português (Portugal) e espanhol (Espanha).
 
 ## Requisitos
 
@@ -35,11 +35,14 @@ python3 generate.py --guide energy-at-home --collect       # lista os textos a t
 | `--output PASTA` | Pasta de saída (por omissão, `output/`) |
 | `--no-png`, `--no-pdf` | Não gera PNG ou PDF |
 | `--no-check` | Desliga a verificação de transbordo |
+| `--no-html` | Não gera as páginas HTML nem o portal |
 | `--collect` | Atualiza `i18n/_phrases.json` do guia com todos os textos na língua base (inglês) |
 | `--new NOME` | Cria um guia novo a partir de `templates/new-guide` |
 | `--list` | Mostra os guias e as suas línguas |
 
-O resultado fica em `output/<guia>/<língua>/`: o PDF, a pasta `png/` e a pasta `svg/`. Os extras, como o infográfico isolado, também lá ficam.
+O resultado fica em `output/<guia>/<língua>/`: o PDF, o `index.html` (o guia para ler no navegador), a pasta `png/` e a pasta `svg/`. Os extras, como o infográfico isolado, também lá ficam.
+
+O portal é `output/index.html` (e `index.pt.html`, `index.es.html`): lista os guias gerados, com a capa e uma ligação para ler cada um. As páginas são autónomas (SVG embutido, sem ficheiros externos), por isso funcionam a partir de uma pasta, de qualquer servidor web ou do GitHub Pages. Teclas do leitor: setas esquerda/direita (ou `k`/`j`) mudam de página e `f` alterna o ajuste ao ecrã.
 
 No fim de cada guia e língua, o programa avisa de duas coisas:
 
@@ -64,6 +67,7 @@ simple-guides/
 │  ├─ i18n.py               tradução por camadas e lista central de línguas
 │  ├─ svg.py                texto, quebra de linha, formas, página, formatos, verificação
 │  ├─ layout.py             cabeçalho, rodapé, cartões
+│  ├─ web.py                página de leitura HTML e portal
 │  ├─ inter_widths.json     larguras dos carateres (só para a verificação)
 │  └─ i18n/pt.json, es.json textos comuns (ex.: "Part {n} of {total}")
 ├─ illustrations/           desenhos partilhados entre guias

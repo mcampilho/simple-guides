@@ -324,6 +324,7 @@ T = {
  'Iwasaki and Pillai 2014, Nat Rev Immunol · doi:10.1038/nri3665': ('Iwasaki e Pillai 2014, Nat Rev Immunol · doi:10.1038/nri3665', 'Iwasaki y Pillai 2014, Nat Rev Immunol · doi:10.1038/nri3665'),
  'Sette and Crotty 2021, Cell · doi:10.1016/j.cell.2021.01.007': ('Sette e Crotty 2021, Cell · doi:10.1016/j.cell.2021.01.007', 'Sette y Crotty 2021, Cell · doi:10.1016/j.cell.2021.01.007'),
  'An educational guide. If in doubt, talk to a health professional.': ('Guia educativo. Em caso de dúvida, fale com um profissional de saúde.', 'Guía educativa. Ante cualquier duda, consulta a un profesional sanitario.'),
+ 'How the immune system fights respiratory viruses, told as a war, with the timeline of symptoms': ('Como o sistema imunitário combate os vírus respiratórios, contado como uma guerra, com a linha do tempo dos sintomas', 'Cómo combate el sistema inmunitario los virus respiratorios, contado como una guerra, con la línea temporal de los síntomas'),
 }
 
 # Overrides of the base language itself (an empty text hides the phrase in English).

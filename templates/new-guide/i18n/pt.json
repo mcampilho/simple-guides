@@ -20,5 +20,6 @@
  "Translations": "Traduções",
  "Write the text in English": "Escreva o texto em inglês",
  "Run --collect and translate i18n/pt.json and i18n/es.json": "Corra --collect e traduza i18n/pt.json e i18n/es.json",
- "Footnote: one key idea from the page": "Nota de rodapé: uma ideia-chave da página"
+ "Footnote: one key idea from the page": "Nota de rodapé: uma ideia-chave da página",
+ "One sentence about the guide's topic": "Uma frase sobre o tema do guia"
 }
